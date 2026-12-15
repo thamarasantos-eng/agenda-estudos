@@ -104,7 +104,7 @@ usuarios (id, nome, email [único], senha [hash], criado_em)
 0. Clonar o repositório:
 
    ```bash
-   git clone https://github.com/SEU_USUARIO/agenda-estudos.git
+   git clone https://github.com/thamarasantos-eng/agenda-estudos.git
    cd agenda-estudos
    ```
 
