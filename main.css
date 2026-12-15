@@ -1,0 +1,295 @@
+/* Tema escuro (baseado no CSS da aula 10) */
+:root {
+    color-scheme: dark;
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-hover: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --primary: #60a5fa;
+    --border: #334155;
+    --danger: #f87171;
+    --ok: #4ade80;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.55rem 0.75rem;
+}
+
+button {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background: var(--surface-hover);
+}
+
+button.primario {
+    background: var(--primary);
+    color: #0f172a;
+    border-color: var(--primary);
+}
+
+button.primario:hover {
+    filter: brightness(1.1);
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+h2 {
+    font-size: 1.1rem;
+    margin: 1rem 0 0.75rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 2px solid var(--border);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.linha {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.linha select,
+.linha input[type="date"] {
+    flex: 1;
+}
+
+input[type="color"] {
+    padding: 2px;
+    width: 3rem;
+    height: 2.4rem;
+}
+
+/* ---------- Login ---------- */
+#tela-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.caixa-login {
+    width: 100%;
+    max-width: 380px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+}
+
+.caixa-login h1 {
+    font-size: 1.5rem;
+}
+
+.sub {
+    color: var(--muted);
+    margin-bottom: 1rem;
+}
+
+.abas {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.aba {
+    flex: 1;
+}
+
+.aba.ativa {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.mensagem {
+    margin-top: 0.75rem;
+    color: var(--danger);
+    min-height: 1.5em;
+}
+
+/* ---------- App ---------- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+}
+
+header h1 {
+    font-size: 1.25rem;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--muted);
+}
+
+main {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 1.5rem;
+    padding: 1rem 1.5rem;
+    min-height: calc(100vh - 120px);
+}
+
+ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--cor, var(--border));
+    border-radius: 8px;
+    padding: 0.6rem 0.75rem;
+}
+
+li .info {
+    flex: 1;
+    min-width: 0;
+}
+
+li .titulo {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+li .detalhe {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+li .acoes {
+    display: flex;
+    gap: 0.25rem;
+}
+
+li .acoes button {
+    padding: 0.3rem 0.55rem;
+}
+
+li.concluida .titulo {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+li input[type="checkbox"] {
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: var(--ok);
+    cursor: pointer;
+}
+
+.atrasada {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.vazio {
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    justify-content: center;
+}
+
+.filtros {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.filtros input {
+    flex: 2;
+    min-width: 180px;
+}
+
+.filtros select {
+    flex: 1;
+    min-width: 140px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+/* Aviso rápido no canto da tela */
+#aviso {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    background: var(--surface-hover);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+
+#aviso.visivel {
+    opacity: 1;
+}
+
+#aviso.erro {
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+/* Celular: uma coluna só */
+@media (max-width: 800px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}

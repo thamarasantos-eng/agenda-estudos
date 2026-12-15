@@ -1,0 +1,4 @@
+# Nunca enviar para o GitHub
+node_modules/
+.env
+key.json

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agenda de Estudos</title>
+    <link rel="stylesheet" href="main.css">
+    <script src="main.js" defer></script>
+</head>
+
+<body>
+    <!-- ===================== TELA DE LOGIN / CADASTRO ===================== -->
+    <section id="tela-login" class="tela">
+        <div class="caixa-login">
+            <h1>📚 Agenda de Estudos</h1>
+            <p class="sub">Organize provas, trabalhos e leituras por disciplina.</p>
+
+            <div class="abas">
+                <button type="button" class="aba ativa" data-aba="login">Entrar</button>
+                <button type="button" class="aba" data-aba="cadastro">Criar conta</button>
+            </div>
+
+            <form id="form-login">
+                <label for="login-email">E-mail</label>
+                <input type="email" id="login-email" required>
+                <label for="login-senha">Senha</label>
+                <input type="password" id="login-senha" required>
+                <button type="submit" class="primario">Entrar</button>
+            </form>
+
+            <form id="form-cadastro" hidden>
+                <label for="cad-nome">Nome</label>
+                <input type="text" id="cad-nome" required maxlength="100">
+                <label for="cad-email">E-mail</label>
+                <input type="email" id="cad-email" required maxlength="100">
+                <label for="cad-senha">Senha (mín. 6 caracteres)</label>
+                <input type="password" id="cad-senha" required minlength="6">
+                <button type="submit" class="primario">Criar conta</button>
+            </form>
+
+            <p id="msg-login" class="mensagem"></p>
+        </div>
+    </section>
+
+    <!-- ===================== TELA PRINCIPAL (LOGADO) ===================== -->
+    <section id="tela-app" class="tela" hidden>
+        <header>
+            <h1>📚 Agenda de Estudos</h1>
+            <div class="usuario">
+                <span id="nome-usuario"></span>
+                <button id="btn-sair" type="button">Sair</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- ---------- DISCIPLINAS ---------- -->
+            <aside>
+                <h2>Disciplinas</h2>
+                <form id="form-disciplina">
+                    <input type="text" id="disc-nome" placeholder="Nome da disciplina" required maxlength="100">
+                    <input type="text" id="disc-professor" placeholder="Professor(a)" maxlength="100">
+                    <div class="linha">
+                        <label for="disc-cor">Cor</label>
+                        <input type="color" id="disc-cor" value="#3b82f6">
+                        <button type="submit" class="primario" id="btn-disc">Adicionar</button>
+                        <button type="button" id="btn-disc-cancelar" hidden>Cancelar</button>
+                    </div>
+                </form>
+                <ul id="lista-disciplinas"></ul>
+            </aside>
+
+            <!-- ---------- TAREFAS ---------- -->
+            <section id="area-tarefas">
+                <h2 id="titulo-form-tarefa">Nova tarefa</h2>
+                <form id="form-tarefa">
+                    <input type="text" id="tar-titulo" placeholder="Título (ex.: Prova de Banco de Dados)" required maxlength="120">
+                    <div class="linha">
+                        <select id="tar-disciplina">
+                            <option value="">Sem disciplina</option>
+                        </select>
+                        <select id="tar-tipo">
+                            <option value="prova">Prova</option>
+                            <option value="trabalho">Trabalho</option>
+                            <option value="leitura">Leitura</option>
+                            <option value="exercicio">Exercício</option>
+                            <option value="outro" selected>Outro</option>
+                        </select>
+                        <input type="date" id="tar-data" required>
+                    </div>
+                    <textarea id="tar-descricao" rows="2" placeholder="Descrição (opcional)"></textarea>
+                    <div class="linha">
+                        <button type="submit" class="primario" id="btn-tarefa">Adicionar tarefa</button>
+                        <button type="button" id="btn-tarefa-cancelar" hidden>Cancelar</button>
+                    </div>
+                </form>
+
+                <h2>Minhas tarefas</h2>
+                <div class="filtros">
+                    <input type="search" id="filtro-busca" placeholder="Buscar pelo título">
+                    <select id="filtro-disciplina">
+                        <option value="">Todas as disciplinas</option>
+                    </select>
+                    <select id="filtro-status">
+                        <option value="">Todas</option>
+                        <option value="pendente">Pendentes</option>
+                        <option value="concluida">Concluídas</option>
+                    </select>
+                    <select id="filtro-ordem">
+                        <option value="asc">Entrega mais próxima</option>
+                        <option value="desc">Entrega mais distante</option>
+                    </select>
+                </div>
+                <ul id="lista-tarefas"></ul>
+            </section>
+        </main>
+
+        <footer>
+            <p>Projeto final — Aulas 06 a 11 · Node.js + Express + MySQL + JWT</p>
+        </footer>
+    </section>
+
+    <div id="aviso" role="status"></div>
+</body>
+
+</html>
