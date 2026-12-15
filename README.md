@@ -3,11 +3,9 @@
 Aplicação web completa para organizar **provas, trabalhos, leituras e exercícios** por disciplina.
 A interface roda no navegador e consome uma **API própria em Node.js/Express**, com dados guardados no **MySQL** e acesso protegido por **login com JWT**. Cada usuário vê e altera somente os próprios dados.
 
-Projeto final da disciplina, reunindo o que foi desenvolvido nas Aulas 06 a 11.
-
 ## Integrante
 
-- **Thamara Anselmo dos Santos** (trabalho individual)
+- **Thamara Anselmo dos Santos**
 
 ## Tema e descrição
 
